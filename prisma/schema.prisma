@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Record {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @default(now())
+  systolic  Int
+  diastolic Int
+  pulse     Int
+  user      String   @default("default") // 'mom' or 'dad' for example, or simply names
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Setting {
+  key   String @id
+  value String
+}
